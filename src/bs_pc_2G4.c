@@ -168,6 +168,16 @@ int p2G4_dev_req_wake_nc(pb_wake_t *wake_s){
   return p2G4_dev_req_wake_s_nc(&C2G4_dev_st_nc, wake_s);
 }
 
+int p2G4_dev_enable_radio_wake_nc(void)
+{
+  return p2G4_dev_enable_radio_wake_s_nc(&C2G4_dev_st_nc);
+}
+
+int p2G4_dev_pick_wake_reeval_time_nc(bs_time_t *time)
+{
+  return p2G4_dev_pick_wake_reeval_time_s_nc(&C2G4_dev_st_nc, time);
+}
+
 int p2G4_dev_req_cca_nc_b(p2G4_cca_t *cca_s, p2G4_cca_done_t *cca_done_s) {
   return p2G4_dev_req_cca_s_nc_b(&C2G4_dev_st_nc, cca_s, cca_done_s);
 }

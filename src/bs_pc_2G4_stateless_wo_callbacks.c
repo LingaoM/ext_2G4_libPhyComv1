@@ -21,6 +21,21 @@ void p2G4_dev_disconnect_s_nc(p2G4_dev_state_nc_t *p2G4_dev_state){
   pb_dev_disconnect(&p2G4_dev_state->pb_dev_state);
 }
 
+int p2G4_dev_enable_radio_wake_s_nc(p2G4_dev_state_nc_t *state)
+{
+  if (!state->pb_dev_state.connected) {
+    return -1;
+  }
+
+  pb_send_msg(state->pb_dev_state.ff_dtp, P2G4_MSG_RADIO_WAKE_ENABLE, NULL, 0);
+  return 0;
+}
+
+int p2G4_dev_pick_wake_reeval_time_s_nc(p2G4_dev_state_nc_t *state, bs_time_t *time)
+{
+  return pb_dev_read(&state->pb_dev_state, time, sizeof(*time)) == -1 ? -1 : 0;
+}
+
 static int p2G4_dev_get_tx_resp_nc(p2G4_dev_state_nc_t *c2G4_dev_st) {
   pc_header_t header;
   int ret;
@@ -29,7 +44,7 @@ static int p2G4_dev_get_tx_resp_nc(p2G4_dev_state_nc_t *c2G4_dev_st) {
   if (ret == -1)
     return -1;
 
-  if (header == P2G4_MSG_ABORTREEVAL) {
+  if (header == P2G4_MSG_ABORTREEVAL || header == P2G4_MSG_WAKE_REEVAL) {
     c2G4_dev_st->ongoing = Tx_Abort_Reeval_2G4;
     return header;
   }
@@ -275,9 +290,8 @@ static int c2G4_handle_rx_responses_s_nc(p2G4_dev_state_nc_t *c2G4_dev_st, pc_he
   int ret;
   p2G4_rx_done_t *rx_done_s = c2G4_dev_st->rx_done_s;
 
-  if (header == P2G4_MSG_ABORTREEVAL) {
+  if (header == P2G4_MSG_ABORTREEVAL || header == P2G4_MSG_WAKE_REEVAL) {
     c2G4_dev_st->ongoing = Rx_Abort_Reeval_2G4;
-
   } else if ((header == P2G4_MSG_RX_ADDRESSFOUND) && (c2G4_dev_st->WeGotAddress == false )) {
     ret = pb_dev_read(&c2G4_dev_st->pb_dev_state, rx_done_s, sizeof(p2G4_rx_done_t));
     if (ret == -1)
@@ -310,9 +324,8 @@ static int c2G4_handle_rxv2_responses_s_nc(p2G4_dev_state_nc_t *c2G4_dev_st, pc_
   int ret;
   p2G4_rxv2_done_t *rx_done_s = c2G4_dev_st->rxv2_done_s;
 
-  if (header == P2G4_MSG_ABORTREEVAL) {
+  if (header == P2G4_MSG_ABORTREEVAL || header == P2G4_MSG_WAKE_REEVAL) {
     c2G4_dev_st->ongoing = Rx_Abort_Reeval_2G4;
-
   } else if ((header == P2G4_MSG_RXV2_ADDRESSFOUND) && (c2G4_dev_st->WeGotAddress == false )) {
     ret = pb_dev_read(&c2G4_dev_st->pb_dev_state, rx_done_s, sizeof(p2G4_rxv2_done_t));
     if (ret == -1)

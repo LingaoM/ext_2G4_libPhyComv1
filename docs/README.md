@@ -66,6 +66,15 @@ Devices may also use the v2 waits and wakes of the base libPhyComv1
 (`PB_MSG_WAITV2` and `PB_MSG_WAKE`, see its documentation), thru
 p2G4_dev_req_waitv2_*() and p2G4_dev_req_wake_*().
 
+#### Wakes during radio operations
+The API without callbacks can opt in with
+`p2G4_dev_enable_radio_wake_nc()` or its stateless equivalent, before
+requesting radio operations. For active TX and RX search, the Phy can
+then return `P2G4_MSG_WAKE_REEVAL` at the time a peer sends a wake.
+Read the time with `p2G4_dev_pick_wake_reeval_time_nc()` before sending the
+usual abort reevaluation response. A device can send a wake to a peer
+before replying to the reevaluation.
+
 #### Coded Phy and other multi-modulation and/or multi-payload packets
 Coded Phy packets shall be handled as two back to back transmissions.
 Where the 1st transmission covers the {preamble + address + CI + term}

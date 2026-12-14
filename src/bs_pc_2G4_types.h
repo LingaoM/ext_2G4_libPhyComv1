@@ -773,6 +773,8 @@ typedef struct __attribute__ ((packed)) {
 #define P2G4_MSG_RX2V1          0x33
 /* The device wants to do a CCAV2 check (updated/v2.1 API) */
 #define P2G4_MSG_CCAV2_MEAS       0x34
+/* Enable wake-triggered reevaluation for this device's radio. */
+#define P2G4_MSG_RADIO_WAKE_ENABLE 0x35
 
 /** From Phy to device **/
 /* Tx completed (fully or not) */
@@ -797,6 +799,8 @@ typedef struct __attribute__ ((packed)) {
 #define P2G4_MSG_RXV2_END          0x113
 /* Search CCA check completed (new v2 API) */
 #define P2G4_MSG_CCA_END           0x114
+/* An abort reevaluation triggered by a wake, followed by the PHY time. */
+#define P2G4_MSG_WAKE_REEVAL       0x115
 
 #ifdef __cplusplus
 }

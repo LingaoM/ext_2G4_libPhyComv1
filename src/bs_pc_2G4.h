@@ -116,6 +116,9 @@ int p2G4_dev_req_RSSIv2_nc_b(p2G4_rssiv2_t *RSSI_s, p2G4_rssi_done_t *RSSI_done_
 int p2G4_dev_req_wait_nc_b(pb_wait_t *wait_s);
 int p2G4_dev_req_waitv2_nc_b(pb_waitv2_t *wait_s, pb_waitv2_done_t *wait_done_s);
 int p2G4_dev_req_wake_nc(pb_wake_t *wake_s);
+int p2G4_dev_enable_radio_wake_nc(void);
+/* Read the PHY time after receiving P2G4_MSG_WAKE_REEVAL, before responding. */
+int p2G4_dev_pick_wake_reeval_time_nc(bs_time_t *time);
 int p2G4_dev_req_cca_nc_b(p2G4_cca_t *cca_s, p2G4_cca_done_t *cca_done_s);
 int p2G4_dev_req_ccav2_nc_b(p2G4_ccav2_t *cca_s, p2G4_cca_done_t *cca_done_s);
 int p2G4_dev_provide_new_cca_abort_nc_b(p2G4_abort_t * abort);
@@ -161,6 +164,8 @@ int p2G4_dev_req_RSSIv2_s_nc_b(p2G4_dev_state_nc_t *p2G4_dev_st, p2G4_rssiv2_t *
 int p2G4_dev_req_wait_s_nc_b(p2G4_dev_state_nc_t *p2G4_dev_st, pb_wait_t *wait_s);
 int p2G4_dev_req_waitv2_s_nc_b(p2G4_dev_state_nc_t *p2G4_dev_st, pb_waitv2_t *wait_s, pb_waitv2_done_t *wait_done_s);
 int p2G4_dev_req_wake_s_nc(p2G4_dev_state_nc_t *p2G4_dev_st, pb_wake_t *wake_s);
+int p2G4_dev_enable_radio_wake_s_nc(p2G4_dev_state_nc_t *p2G4_dev_st);
+int p2G4_dev_pick_wake_reeval_time_s_nc(p2G4_dev_state_nc_t *state, bs_time_t *time);
 void p2G4_dev_terminate_s_nc(p2G4_dev_state_nc_t *p2G4_dev_st);
 void p2G4_dev_disconnect_s_nc(p2G4_dev_state_nc_t *p2G4_dev_st);
 
